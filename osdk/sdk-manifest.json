@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-601-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6010",
+  "ontologySha256": "032173780e4098a1f6d59156a4e3aa9ec036acdf7589a404f6553d86e0dd7633",
+  "ontologyMetadataSha256": "bac35adac7323c2745f6b3262fab53ecec9e9d71d8e9e2c3f9a6975bc52c3b86",
+  "sdkTreeSha256": "9c2db0d54c72f082cd40bec34c8ff6cda915bd3fc8e04ffdca1b67ddcfcd78a0",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "139822ed4ed83597c7de539c6a38371933199c4d60d40429a9bc926f76acfcac"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e68cf7ace2805dd0b6d14f9072592e1ce38d6ea8e4ce4edcf75d4feda387bbf5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ef05d676181c125be56d8de3535d2279530c1045a491be3b7c2866edfe654aac"
+    },
+    {
+      "path": "sdk/ontology/actions/approveHighRiskTransmission.ts",
+      "sha256": "ddc5acc603858ca6385fffa29218078c643890a99dc7d1aced3dc6faf321eae6"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateTransmitterStation.ts",
+      "sha256": "6cf1ec47b120e508e82962775d9da13e71fac6eca3344d6f1afe69a6bae92ac0"
+    },
+    {
+      "path": "sdk/ontology/actions/issueAdvertisingInvoice.ts",
+      "sha256": "9312e860110bd68656f1014270907f9c213142f6cafe7a5159007eaadd1cba75"
+    },
+    {
+      "path": "sdk/ontology/actions/registerBroadcastLicense.ts",
+      "sha256": "fc7610392e2dc6c63ba4b3679898ed9706208e9277c45494efb75a5e55392945"
+    },
+    {
+      "path": "sdk/ontology/actions/runRobotInspection.ts",
+      "sha256": "cc1712ba97ca1e102b2b9935fae8ac8d1dbcbc1fc127cf9e3a175a255fbd77b9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f4d225d6804f9f7b17021ab5629bc06bcb4db5ad31a2696ff053efd9fdf53912"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "27732f8663ca774809426185363ac51f5a078b6f9c9a20adeef6392eb3452321"
+    },
+    {
+      "path": "sdk/ontology/objects/AdvertisingBillingRecord.ts",
+      "sha256": "62e63ce5dec6d73a154dce4bd0e5fd79391156a0c14b7de450e7b0f565f988f5"
+    },
+    {
+      "path": "sdk/ontology/objects/BroadcastLicenseScope.ts",
+      "sha256": "29804034b4a5ee7f4ebf573e998e934ad89d35dcbeb92f15eb2cd71f5a516e65"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentInspectionReport.ts",
+      "sha256": "2a2b713d8c71efefac7cee295cea0756e092bee833fc58d69cb694140b552e14"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceApprovalRecord.ts",
+      "sha256": "1e5f3bbcebe961b9734ee8f7df10fe607d8f253600952f068830cef993afe0b8"
+    },
+    {
+      "path": "sdk/ontology/objects/ProgramScheduleEntry.ts",
+      "sha256": "9788b014cd096abe2926aed09c87b15e27b19ea05d782dc3bb437f061b2aa25b"
+    },
+    {
+      "path": "sdk/ontology/objects/TransmitterStation.ts",
+      "sha256": "9334581206d38c714932535f64b18a994dea6e3b4b2eed582b0bba20ef39249d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
