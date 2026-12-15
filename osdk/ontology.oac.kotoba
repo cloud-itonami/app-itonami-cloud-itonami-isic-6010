@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6010
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.radiobroadcastoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6010")
+  (:iri-base "https://itonami.cloud/ns/radio-broadcast-operations#")
+
+  (class :radio-broadcast-operations/BroadcastLicenseScope
+    (:extends [:kotoba/Resource])
+    (:implements [:radio-broadcast-operations/DomainGovernedArtifact])
+    (:primary-key :radio-broadcast-operations/entityId)
+    (:required [:radio-broadcast-operations/entityId :radio-broadcast-operations/licenseNumber :radio-broadcast-operations/frequencyBandKhz :radio-broadcast-operations/coverageRadiusKm :radio-broadcast-operations/isActive :radio-broadcast-operations/issuedAt :radio-broadcast-operations/expiresAt])
+    (:invariant "Every ProgramScheduleEntry must be linked to exactly one active BroadcastLicenseScope whose frequencyBandKhz encompasses the scheduled trans")
+    (:meaning "Enforces that no program schedule entry can be transmitted outside the frequency and coverage bounds of its governing broadcast license scop"))
+
+  (class :radio-broadcast-operations/TransmitterStation
+    (:extends [:kotoba/Resource])
+    (:implements [:radio-broadcast-operations/DomainGovernedArtifact])
+    (:primary-key :radio-broadcast-operations/entityId)
+    (:required [:radio-broadcast-operations/entityId :radio-broadcast-operations/stationCode :radio-broadcast-operations/towerHeightMeters :radio-broadcast-operations/transmitterPowerKw :radio-broadcast-operations/lastInspectionAt :radio-broadcast-operations/isOperational])
+    (:invariant "No TransmitterStation may receive a transmission command with riskLevel of high or safety-critical unless a matching GovernanceApprovalRecor")
+    (:meaning "Ensures that high and safety-critical actions on transmitter stations require a recorded GovernanceApprovalRecord before execution."))
+
+  (class :radio-broadcast-operations/ProgramScheduleEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:radio-broadcast-operations/DomainGovernedArtifact])
+    (:primary-key :radio-broadcast-operations/entityId)
+    (:required [:radio-broadcast-operations/entityId :radio-broadcast-operations/programTitle :radio-broadcast-operations/scheduledStart :radio-broadcast-operations/scheduledEnd :radio-broadcast-operations/durationMinutes :radio-broadcast-operations/isPublicInterest])
+    (:invariant "If a TransmitterStation isOperational is true, its lastInspectionAt must be within 90 days of the current timestamp.")
+    (:meaning "Guarantees that a transmitter station cannot remain operational without a recent inspection report."))
+
+  (class :radio-broadcast-operations/AdvertisingBillingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:radio-broadcast-operations/DomainGovernedArtifact])
+    (:primary-key :radio-broadcast-operations/entityId)
+    (:required [:radio-broadcast-operations/entityId :radio-broadcast-operations/advertiserName :radio-broadcast-operations/slotDurationSeconds :radio-broadcast-operations/billingAmountYen :radio-broadcast-operations/invoiceIssuedAt :radio-broadcast-operations/isPaid])
+    (:invariant "An AdvertisingBillingRecord linked to a ProgramScheduleEntry must have isPaid true before the scheduledStart timestamp.")
+    (:meaning "Prevents advertising slots from being aired if the associated billing record is unpaid."))
+
+  (class :radio-broadcast-operations/EquipmentInspectionReport
+    (:extends [:kotoba/Resource])
+    (:implements [:radio-broadcast-operations/DomainGovernedArtifact])
+    (:primary-key :radio-broadcast-operations/entityId)
+    (:required [:radio-broadcast-operations/entityId :radio-broadcast-operations/inspectionId :radio-broadcast-operations/robotOperatorId :radio-broadcast-operations/findingsCount :radio-broadcast-operations/severityScore :radio-broadcast-operations/completedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A robot-generated inspection report for transmitter or studio equipment."))
+
+  (class :radio-broadcast-operations/GovernanceApprovalRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:radio-broadcast-operations/DomainGovernedArtifact])
+    (:primary-key :radio-broadcast-operations/entityId)
+    (:required [:radio-broadcast-operations/entityId :radio-broadcast-operations/approvalId :radio-broadcast-operations/approverId :radio-broadcast-operations/decision :radio-broadcast-operations/riskLevel :radio-broadcast-operations/decidedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of human sign-off or automated gating decisions made by the Radio Broadcast Governor."))
+
+  (relation :radio-broadcast-operations/licenseCoversStation
+    (:from :radio-broadcast-operations/BroadcastLicenseScope)
+    (:to :radio-broadcast-operations/TransmitterStation)
+    (:foreign-key :radio-broadcast-operations/entityId))
+
+  (relation :radio-broadcast-operations/stationHasInspection
+    (:from :radio-broadcast-operations/TransmitterStation)
+    (:to :radio-broadcast-operations/EquipmentInspectionReport)
+    (:foreign-key :radio-broadcast-operations/entityId))
+
+  (relation :radio-broadcast-operations/scheduleEntryHasBilling
+    (:from :radio-broadcast-operations/ProgramScheduleEntry)
+    (:to :radio-broadcast-operations/AdvertisingBillingRecord)
+    (:foreign-key :radio-broadcast-operations/entityId))
+
+  (relation :radio-broadcast-operations/governorApprovesAction
+    (:from :radio-broadcast-operations/GovernanceApprovalRecord)
+    (:to :radio-broadcast-operations/TransmitterStation)
+    (:foreign-key :radio-broadcast-operations/entityId))
+
+  (relation :radio-broadcast-operations/licenseScopeGovernsSchedule
+    (:from :radio-broadcast-operations/BroadcastLicenseScope)
+    (:to :radio-broadcast-operations/ProgramScheduleEntry)
+    (:foreign-key :radio-broadcast-operations/entityId))
+
+  (action :radio-broadcast-operations/register-broadcast-license
+    (:target :radio-broadcast-operations/BroadcastLicenseScope)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new broadcast license scope with frequency, coverage area, and validity dates."))
+
+  (action :radio-broadcast-operations/run-robot-inspection
+    (:target :radio-broadcast-operations/EquipmentInspectionReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a robot-assisted transmitter or studio equipment inspection and generate a report."))
+
+  (action :radio-broadcast-operations/approve-high-risk-transmission
+    (:target :radio-broadcast-operations/GovernanceApprovalRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record human sign-off for a high or safety-critical broadcast action gated by the Radio Broadcast Governor."))
+
+  (action :radio-broadcast-operations/issue-advertising-invoice
+    (:target :radio-broadcast-operations/AdvertisingBillingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a billing record for an advertising slot against a program schedule entry."))
+
+  (action :radio-broadcast-operations/deactivate-transmitter-station
+    (:target :radio-broadcast-operations/TransmitterStation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a transmitter station as non-operational pending maintenance or license review."))
+
+)
