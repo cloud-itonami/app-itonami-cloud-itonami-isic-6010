@@ -1,5 +1,3 @@
-export { approveHighRiskTransmission } from './actions/approveHighRiskTransmission.js';
-export { deactivateTransmitterStation } from './actions/deactivateTransmitterStation.js';
-export { issueAdvertisingInvoice } from './actions/issueAdvertisingInvoice.js';
-export { registerBroadcastLicense } from './actions/registerBroadcastLicense.js';
-export { runRobotInspection } from './actions/runRobotInspection.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

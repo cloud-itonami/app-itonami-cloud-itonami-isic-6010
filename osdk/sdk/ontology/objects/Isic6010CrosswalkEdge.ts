@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BroadcastLicenseScope } from './BroadcastLicenseScope.js';
-import type { EquipmentInspectionReport } from './EquipmentInspectionReport.js';
-import type { GovernanceApprovalRecord } from './GovernanceApprovalRecord.js';
+import type { Isic6010ConceptNode } from './Isic6010ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TransmitterStation {
+export namespace Isic6010CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastInspectionAt'
-    | 'stationCode'
-    | 'towerHeightMeters'
-    | 'transmitterPowerKw'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly approvalRecord: $SingleLinkAccessor<GovernanceApprovalRecord>;
-    readonly coveringLicense: $SingleLinkAccessor<BroadcastLicenseScope>;
-    readonly inspectionReports: EquipmentInspectionReport.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6010ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,15 +58,15 @@ export namespace TransmitterStation {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +82,33 @@ export namespace TransmitterStation {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'MappingRelation'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StationCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stationCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TowerHeightMeters'
+     *   display name: 'TargetConceptCode'
      */
-    readonly towerHeightMeters: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransmitterPowerKw'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly transmitterPowerKw: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace TransmitterStation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TransmitterStation, TransmitterStation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6010CrosswalkEdge, Isic6010CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TransmitterStation.Props = keyof TransmitterStation.Props,
-  > = $Osdk.Instance<TransmitterStation, OPTIONS, K>;
+    K extends keyof Isic6010CrosswalkEdge.Props = keyof Isic6010CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6010CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TransmitterStation.Props = keyof TransmitterStation.Props,
+    K extends keyof Isic6010CrosswalkEdge.Props = keyof Isic6010CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TransmitterStation extends $ObjectTypeDefinition {
+export interface Isic6010CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TransmitterStation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6010CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TransmitterStation.ObjectSet;
-    props: TransmitterStation.Props;
-    linksType: TransmitterStation.Links;
-    strictProps: TransmitterStation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TransmitterStation';
-    description: 'A physical broadcast transmitter site with associated equipment and inspection history.';
-    displayName: 'Transmitter Station';
+    objectSet: Isic6010CrosswalkEdge.ObjectSet;
+    props: Isic6010CrosswalkEdge.Props;
+    linksType: Isic6010CrosswalkEdge.Links;
+    strictProps: Isic6010CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6010CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6010 concepts to external registries.';
+    displayName: 'ISIC-6010 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,30 @@ export interface TransmitterStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      approvalRecord: $ObjectMetadata.Link<GovernanceApprovalRecord, false>;
-      coveringLicense: $ObjectMetadata.Link<BroadcastLicenseScope, false>;
-      inspectionReports: $ObjectMetadata.Link<EquipmentInspectionReport, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6010ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface TransmitterStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +217,33 @@ export interface TransmitterStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'MappingRelation'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StationCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      stationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TowerHeightMeters'
+       *   display name: 'TargetConceptCode'
        */
-      towerHeightMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransmitterPowerKw'
+       *   display name: 'TargetSchemeCode'
        */
-      transmitterPowerKw: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface TransmitterStation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TransmitterStation';
+    rid: 'ri.Isic6010CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TransmitterStation = {
+export const Isic6010CrosswalkEdge = {
   type: 'object',
-  apiName: 'TransmitterStation',
+  apiName: 'Isic6010CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TransmitterStation',
+    rid: 'ri.Isic6010CrosswalkEdge',
   },
-} satisfies TransmitterStation & { internalDoNotUseMetadata: { rid: string } } as TransmitterStation;
+} satisfies Isic6010CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6010CrosswalkEdge;

@@ -1,22 +1,16 @@
-export {
-  approveHighRiskTransmission,
-  deactivateTransmitterStation,
-  issueAdvertisingInvoice,
-  registerBroadcastLicense,
-  runRobotInspection,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdvertisingBillingRecord,
-  BroadcastLicenseScope,
-  EquipmentInspectionReport,
-  GovernanceApprovalRecord,
-  ProgramScheduleEntry,
-  TransmitterStation,
+  RepositoryAnchor,
+  Isic6010ConceptNode,
+  Isic6010CrosswalkEdge,
+  Isic6010Receipt,
+  Isic6010SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

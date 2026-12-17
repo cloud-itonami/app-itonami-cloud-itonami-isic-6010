@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-6010" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-601-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.radiobroadcastoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic6010" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic6010" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Radio Broadcasting Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 6010 radio broadcast station operations covering license scope, transmitter inspection, program scheduling, and advertising billing under robotics-assisted governance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/radio-broadcast-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-6010 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-6010: cloud-itonami-6010" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic6010ToRepositoryAnchor",
+    "fromObject": "Isic6010SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic6010ToCanonicalParent",
+    "fromObject": "Isic6010SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-6010-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "BroadcastLicenseScope": "entityId",
-  "TransmitterStation": "entityId",
-  "ProgramScheduleEntry": "entityId",
-  "AdvertisingBillingRecord": "entityId",
-  "EquipmentInspectionReport": "entityId",
-  "GovernanceApprovalRecord": "entityId"
+  "Isic6010SchemeEntry": "schemeEntryId",
+  "Isic6010ConceptNode": "conceptNodeId",
+  "Isic6010CrosswalkEdge": "crosswalkEdgeId",
+  "Isic6010Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-broadcast-license": {
-    "objectType": "BroadcastLicenseScope",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic6010SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "run-robot-inspection": {
-    "objectType": "EquipmentInspectionReport",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic6010ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-high-risk-transmission": {
-    "objectType": "GovernanceApprovalRecord",
-    "primaryKey": "entityId"
-  },
-  "issue-advertising-invoice": {
-    "objectType": "AdvertisingBillingRecord",
-    "primaryKey": "entityId"
-  },
-  "deactivate-transmitter-station": {
-    "objectType": "TransmitterStation",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic6010CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
